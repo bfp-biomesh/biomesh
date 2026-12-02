@@ -20,6 +20,9 @@ Overview of content:
 ```bash
 <?xml version="1.0" encoding="UTF-8"?>
 <fiber_set>
+    <vector_field_path>cuboidal_vector_field.vtk</vector_field_path>
+    <vector_field_tag>vectors</vector_field_tag>
+
     <seed_vertex_count>4</seed_vertex_count>
     <vertex_width>0.5</vertex_width>
 
@@ -123,6 +126,15 @@ For this example, the command line syntax:
 ```
 cuboid_fibers path/to/cuboidal_vector_field.vtk vectors path/to/fiber_config.xml
 ```
+
+## Running with the command line tool
+The ```biomesh``` command line tool runs the same steps from a single configuration file. ```vector_field_path``` and ```vector_field_tag``` in ```fiber_config.xml``` replace the first two arguments above. A relative ```vector_field_path``` is resolved against the folder of the configuration file.
+
+```
+biomesh run path/to/fiber_config.xml
+```
+
+The executable is located in the ```cli``` folder in the **build directory**. The output files are named after the configuration file, e.g. ```fiber_config.json```.
 
 ## Output
 The fibers can be visualized using ```paraview```.

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fiber_set>
+    <vector_field_path>tube_vector_field.vtk</vector_field_path>
+    <vector_field_tag>vectors</vector_field_tag>
+
     <seed_vertex_count>100</seed_vertex_count>
     <vertex_width>0.14</vertex_width>
 

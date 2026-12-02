@@ -9,6 +9,9 @@ main (int argc, char **argv)
 
   c.read_config_file ();
 
+  assert (c.get_value<std::string> ("vector_field_path") == "ellipsoid.vtk");
+  assert (c.get_value<std::string> ("vector_field_tag") == "vectors");
+
   int seed_vertex_count = c.get_value<int> ("seed_vertex_count");
   assert (seed_vertex_count == 200);
 

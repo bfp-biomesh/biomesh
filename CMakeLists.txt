@@ -21,6 +21,9 @@ include(cmake/config.cmake)
 # Build source.
 add_subdirectory(src)
 
+# Build the command line tool.
+add_subdirectory(cli)
+
 message(STATUS "-------- SUMMARY --------")
 message(STATUS "CXX: ${BIOMESH_CPP}")
 message(STATUS "CXXFLAGS: ${BIOMESH_CPPFLAGS}")

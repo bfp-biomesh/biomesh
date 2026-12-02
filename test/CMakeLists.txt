@@ -66,3 +66,8 @@ add_test(NAME test_seeder COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_seeder)
 add_executable(test_version test_version.cpp)
 target_link_libraries(test_version PUBLIC BIOMESH::biomesh)
 add_test(NAME test_version COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_version)
+
+# Test for the command line tool.
+add_test(NAME test_cli_run COMMAND $<TARGET_FILE:biomesh_cli> run ${CMAKE_SOURCE_DIR}/examples/cuboid_fibers/fiber_config.xml)
+add_test(NAME test_cli_usage COMMAND $<TARGET_FILE:biomesh_cli> config.xml)
+set_tests_properties(test_cli_usage PROPERTIES WILL_FAIL TRUE)
