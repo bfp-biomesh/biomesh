@@ -175,7 +175,7 @@ fiber3D::generate_fiber (const vector_field &vfield, int dir,
   double max_z_difference = sgrid->GetBounds()[5] - sgrid->GetBounds()[4];
   double max_bounds_difference = std::max({max_x_difference, max_y_difference, max_z_difference});
   
-  int estimated_time_step_max = static_cast<int>((max_bounds_difference / m_width)*0.5);
+  int estimated_time_step_max = static_cast<int>(max_bounds_difference / m_width);
 
   /* Compute fibers. */
   while ((vfield[cell_id] == 2 or vfield[cell_id] == 1) and t < estimated_time_step_max)
