@@ -68,6 +68,8 @@ target_link_libraries(test_version PUBLIC BIOMESH::biomesh)
 add_test(NAME test_version COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_version)
 
 # Test for the command line tool.
-add_test(NAME test_cli_run COMMAND $<TARGET_FILE:biomesh_cli> run ${CMAKE_SOURCE_DIR}/examples/cuboid_fibers/fiber_config.xml)
+add_test(NAME test_cli_run COMMAND $<TARGET_FILE:biomesh_cli> -c ${CMAKE_SOURCE_DIR}/examples/cuboid_fibers/fiber_config.xml)
+add_test(NAME test_cli_version COMMAND $<TARGET_FILE:biomesh_cli> -v)
+set_tests_properties(test_cli_version PROPERTIES PASS_REGULAR_EXPRESSION "Biomesh version: v${PROJECT_VERSION}")
 add_test(NAME test_cli_usage COMMAND $<TARGET_FILE:biomesh_cli> config.xml)
 set_tests_properties(test_cli_usage PROPERTIES WILL_FAIL TRUE)
