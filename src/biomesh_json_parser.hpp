@@ -3,8 +3,8 @@
 #define BIOMESH_JSON_PARSER_HPP
 
 #include <fstream>
-#include <jsoncpp/json/json.h>
-#include <jsoncpp/json/value.h>
+#include <json/json.h>
+#include <json/value.h>
 
 #include <biomesh_base.hpp>
 
