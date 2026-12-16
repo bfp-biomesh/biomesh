@@ -168,10 +168,17 @@ fiber3D::generate_fiber (const vector_field &vfield, int dir,
   BIOMESH_ASSERT ((cell_id > 0));
 
   int t = 0;
-  int t_max = config.get_value<int> ("time_step_max");
+  
+  /* Compute the estimated max time step. */
+  double max_x_difference = sgrid->GetBounds()[1] - sgrid->GetBounds()[0];
+  double max_y_difference = sgrid->GetBounds()[3] - sgrid->GetBounds()[2];
+  double max_z_difference = sgrid->GetBounds()[5] - sgrid->GetBounds()[4];
+  double max_bounds_difference = std::max({max_x_difference, max_y_difference, max_z_difference});
+  
+  int estimated_time_step_max = static_cast<int>((max_bounds_difference / m_width)*0.5);
 
   /* Compute fibers. */
-  while ((vfield[cell_id] == 2 or vfield[cell_id] == 1) and t < t_max)
+  while ((vfield[cell_id] == 2 or vfield[cell_id] == 1) and t < estimated_time_step_max)
     {
       if (!adaptive or (adaptive and adaptive_count == adaptive_tol))
         {
@@ -253,6 +260,11 @@ fiber3D::generate_fiber (const vector_field &vfield, int dir,
       /* Increment step. */
       t_start += dt;
       ++t;
+    }
+    if (t >= estimated_time_step_max)
+    {
+      //TODO: Use BIOMESH_LWARNING macro instead of std::cerr for consistency in logging.
+      std::cerr << "Warning: Fiber generation reached the estimated maximum time step limit of " << estimated_time_step_max << ". The fiber may not be fully generated." << std::endl;
     }
 }
 
