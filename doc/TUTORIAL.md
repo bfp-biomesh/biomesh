@@ -131,8 +131,10 @@ cuboid_fibers path/to/cuboidal_vector_field.vtk vectors path/to/fiber_config.xml
 The ```biomesh``` command line tool runs the same steps from a single configuration file. ```vector_field_path``` and ```vector_field_tag``` in ```fiber_config.xml``` replace the first two arguments above. A relative ```vector_field_path``` is resolved against the folder of the configuration file.
 
 ```
-biomesh run path/to/fiber_config.xml
+biomesh -c path/to/fiber_config.xml
 ```
+
+```biomesh -h``` (or ```--help```) prints the usage, ```biomesh -v``` (or ```--version```) the version. ```--config``` is the long form of ```-c```.
 
 The executable is located in the ```cli``` folder in the **build directory**. The output files are named after the configuration file, e.g. ```fiber_config.json```.
 
