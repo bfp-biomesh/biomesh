@@ -61,3 +61,5 @@ target_link_libraries(biomesh PUBLIC
                            LibXml2::LibXml2
                            Boost::boost
                      )
+
+target_include_directories(biomesh SYSTEM PUBLIC ${JSONCPP_INCLUDE_DIRS})
