@@ -47,7 +47,7 @@
 #define BIOMESH_LWARNING(format)                                              \
   do                                                                          \
     {                                                                         \
-      std::cout << "[BIOMESH WARNING] " << std::string (format) << std::endl; \
+      std::cerr << "[BIOMESH WARNING] " << std::string (format) << std::endl; \
     }                                                                         \
   while (0)
 #endif
