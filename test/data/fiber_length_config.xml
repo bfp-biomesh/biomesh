@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fiber_set>
+    <seed_vertex_count>50</seed_vertex_count>
+    <vertex_width>0.005</vertex_width>
+
+    <integration_scheme>runge-kutta4</integration_scheme>
+    <adaptive_steps_max>1000</adaptive_steps_max>
+    <strategy>static</strategy>
+
+    <plane_point>
+        <x>1.0</x>
+        <y>1.0</y>
+        <z>0.1</z>
+    </plane_point>
+
+    <plane_normal>
+        <x>0.0</x>
+        <y>0.0</y>
+        <z>1.0</z>
+    </plane_normal>
+</fiber_set>

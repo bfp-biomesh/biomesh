@@ -1,6 +1,6 @@
-
 # Utility string
 set(VECTOR_TAG "vectors")
+set(TEST_DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/data)
 
 # Test for VTK installation.
 add_executable(test_vtk test_vtk.cpp)
@@ -15,7 +15,7 @@ add_test(NAME test_eigen COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_eigen)
 # Test for VTK structured grid reader.
 add_executable(test_vtk_structured_grid test_vtk_structured_grid.cpp)
 target_link_libraries(test_vtk_structured_grid PUBLIC BIOMESH::biomesh)
-add_test(NAME test_vtk_structured_grid COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_vtk_structured_grid ${CMAKE_SOURCE_DIR}/test/ellipsoid.vtk ${VECTOR_TAG} )
+add_test(NAME test_vtk_structured_grid COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_vtk_structured_grid ${TEST_DATA_DIR}/ellipsoid.vtk ${VECTOR_TAG})
 
 # Test for vertex class.
 add_executable(test_vertex test_vertex.cpp)
@@ -30,7 +30,7 @@ add_test(NAME test_interpolation COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_interp
 # Test for jsoncpp installation.
 add_executable(test_jsoncpp test_json.cpp)
 target_link_libraries(test_jsoncpp PUBLIC BIOMESH::biomesh)
-add_test(NAME test_jsoncpp COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_jsoncpp ${CMAKE_SOURCE_DIR}/test/test.json)
+add_test(NAME test_jsoncpp COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_jsoncpp ${TEST_DATA_DIR}/test.json)
 
 # Test Boost installation.
 add_executable(test_boost test_boost.cpp)
@@ -50,12 +50,12 @@ add_test(NAME test_stopwatch COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_stopwatch)
 # Test for cell classification.
 add_executable(test_cell_classification test_cell_classification.cpp)
 target_link_libraries(test_cell_classification PUBLIC BIOMESH::biomesh)
-add_test(NAME test_cell_classification COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_cell_classification ${CMAKE_SOURCE_DIR}/test/ellipsoid.vtk ${VECTOR_TAG})
+add_test(NAME test_cell_classification COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_cell_classification ${TEST_DATA_DIR}/ellipsoid.vtk ${VECTOR_TAG})
 
 # Test for configuration class.
 add_executable(test_configuration test_configuration.cpp)
 target_link_libraries(test_configuration PUBLIC BIOMESH::biomesh)
-add_test(NAME test_configuration COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_configuration ${CMAKE_SOURCE_DIR}/test/config.xml)
+add_test(NAME test_configuration COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_configuration ${TEST_DATA_DIR}/config.xml)
 
 # Test for seeder.
 add_executable(test_seeder test_seeder.cpp)
@@ -66,3 +66,8 @@ add_test(NAME test_seeder COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_seeder)
 add_executable(test_version test_version.cpp)
 target_link_libraries(test_version PUBLIC BIOMESH::biomesh)
 add_test(NAME test_version COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_version)
+
+# Test for fiber length
+add_executable(test_fiber_length test_fiber_length.cpp)
+target_link_libraries(test_fiber_length PUBLIC BIOMESH::biomesh)
+add_test(NAME test_fiber_length COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_fiber_length ${TEST_DATA_DIR}/helical.vtk ${VECTOR_TAG} ${TEST_DATA_DIR}/fiber_length_config.xml)
