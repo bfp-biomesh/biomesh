@@ -34,3 +34,6 @@
 # build directories
 build/
 *_build/
+
+# Ctest output
+Testing/
